@@ -143,6 +143,7 @@ cc_library {
         "common/Camera2ClientBase.cpp",
         "common/CameraDeviceBase.cpp",
         "common/CameraOfflineSessionBase.cpp",
+        "common/CameraProviderExtension.cpp",
         "common/CameraProviderManager.cpp",
         "common/FrameProcessorBase.cpp",
         "common/hidl/HidlProviderInfo.cpp",
@@ -244,6 +245,11 @@ cc_library {
         "-Werror",
         "-Wno-ignored-qualifiers",
     ],
+
+    whole_static_libs: select(soong_config_variable("libcameraservice", "ext_lib"), {
+        any @ flag_val: [flag_val],
+        default: ["libcameraservice_ext_lib"],
+    }),
 }
 
 cc_library_static {
@@ -341,4 +347,12 @@ genrule {
     out: [
         "statslog_framework.cpp",
     ],
+}
+
+cc_library_static {
+    name: "libcameraservice_ext_lib",
+    srcs: [
+        "common/CameraProviderExtension.cpp",
+    ],
+    export_include_dirs: ["."],
 }
