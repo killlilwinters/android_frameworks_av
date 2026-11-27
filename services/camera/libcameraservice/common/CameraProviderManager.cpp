@@ -3098,6 +3098,11 @@ void CameraProviderManager::ProviderInfo::torchModeStatusChangeInternal(
                 systemCameraKind = deviceInfo->mSystemCameraKind;
                 if (TorchModeStatus::AVAILABLE_ON != newStatus) {
                     mManager->removeRef(CameraProviderManager::DeviceMode::TORCH, id);
+                    if (supportsTorchStrengthControlExt()) {
+                        int32_t defaultLevel = getTorchDefaultStrengthLevelExt();
+                        setTorchStrengthLevelExt(defaultLevel, false);
+                        deviceInfo->mTorchStrengthLevel = defaultLevel;
+                    }
                 }
                 break;
             }
